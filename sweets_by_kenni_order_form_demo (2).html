@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweets by Kenni | Order Request</title>
+<style>
+:root{--p:#df438d;--lp:#fff0f7;--g:#c9a34e;--ink:#191319}*{box-sizing:border-box}
+body{margin:0;background:#100d10;font-family:Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:850px;margin:auto;padding:28px 16px 48px}
+header{text-align:center;color:#f5d88e;padding:12px 0 25px}
+.logo{font:italic clamp(38px,7vw,64px) Georgia,serif;text-shadow:0 2px 16px #9b6b22}
+.sub{color:white;letter-spacing:5px;font-size:13px;margin-top:8px}
+.card{background:linear-gradient(145deg,#fffafd,#ffeaf3);border:2px solid var(--g);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 15px 45px #0008}
+.intro{text-align:center;margin-bottom:25px}.intro h1{font:30px Georgia,serif;margin:0 0 8px}.intro p{color:#756b72;line-height:1.5;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px}.field{display:flex;flex-direction:column;gap:8px}.full{grid-column:1/-1}
+label,.legend{font-weight:bold;font-size:14px}.req{color:#d62972}
+input,select,textarea{font:inherit;width:100%;padding:13px;border:1.5px solid #e78ab6;border-radius:11px;background:white;color:#191319}
+input:focus,select:focus,textarea:focus{outline:2px solid #df438d55}textarea{min-height:85px;resize:vertical}
+.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #e78ab6;background:white;border-radius:11px;flex:1;min-width:165px;font-weight:normal}
+.choice input,.ack input{width:auto;accent-color:var(--p)}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.policy{margin:22px 0;padding:14px;background:white;border-left:4px solid var(--g);border-radius:8px;font-size:13px;line-height:1.5;color:#51464d}
+.ack{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:13px}
+button{display:block;margin:23px auto 0;padding:15px 38px;border:2px solid var(--g);border-radius:50px;background:linear-gradient(90deg,#cf2878,#ed69a8);color:white;font:bold 18px Georgia,serif;cursor:pointer}
+#notice{display:none;margin-top:18px;padding:14px;background:white;border:1px solid var(--g);border-radius:10px;text-align:center;line-height:1.5}
+footer{text-align:center;color:#d2c5cd;font-size:12px;line-height:1.5;margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.checkgrid{grid-template-columns:1fr}.sub{letter-spacing:3px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">Sweets by Kenni</div><div class="sub">ORDER REQUEST FORM</div></header>
+<main class="card"><div class="intro"><h1>Let's make your day sweeter</h1><p>Fill out the form below to request your treats.<br>We’ll contact you to confirm your order.</p></div>
+<form id="order"><div class="grid">
+<div class="field"><label for="first">First name <span class="req">*</span></label><input id="first" required></div>
+<div class="field"><label for="last">Last name <span class="req">*</span></label><input id="last" required></div>
+<div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" required></div>
+<div class="field"><label for="phone">Phone number <span class="req">*</span></label><input id="phone" type="tel" required></div>
+<div class="field full"><span class="legend">What type of order are you placing? <span class="req">*</span></span><div class="choices">
+<label class="choice"><input type="radio" name="type" required> School order</label><label class="choice"><input type="radio" name="type"> Outside-school order</label></div></div>
+<div class="field full"><span class="legend">Select your treats <span class="req">*</span></span><div class="checkgrid">
+<label class="choice"><input type="checkbox" name="treat"> Cookie Monster</label><label class="choice"><input type="checkbox" name="treat"> Chocolate</label>
+<label class="choice"><input type="checkbox" name="treat"> Red Velvet</label><label class="choice"><input type="checkbox" name="treat"> S’mores</label>
+<label class="choice"><input type="checkbox" name="treat"> Strawberry</label><label class="choice"><input type="checkbox" name="treat"> Brownie</label></div></div>
+<div class="field"><label for="qty">Quantity <span class="req">*</span></label><input id="qty" type="number" min="1" placeholder="Total quantity" required></div>
+<div class="field"><label for="date">Requested pickup date <span class="req">*</span></label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Preferred pickup time <span class="req">*</span></label><input id="time" type="time" required></div>
+<div class="field"><label for="pay">Payment status</label><select id="pay"><option value="">Select one</option><option>Paid</option><option>Pay at pickup</option></select></div>
+<div class="field full"><label for="allergy">Allergy information</label><textarea id="allergy" placeholder="List any allergies we should know about"></textarea></div>
+<div class="field full"><label for="notes">Additional notes</label><textarea id="notes" placeholder="Any other details about your request?"></textarea></div>
+</div>
+<div class="policy"><b>Order timing:</b> School orders must be requested at least 3 days in advance. Outside-school orders must be requested at least 1 week in advance. Submitting this form does not automatically confirm your order. Please wait for confirmation before making pickup arrangements.</div>
+<label class="ack"><input type="checkbox" required><span>I understand this is an order request and my order is not confirmed until Sweets by Kenni contacts me. <span class="req">*</span></span></label>
+<button type="submit">Submit Order Request</button><div id="notice" role="status"></div></form></main>
+<footer>Thank you for supporting Sweets by Kenni 🩷<br>Demo only: this form does not send or store submissions. Connect it to Wix Forms before publishing.</footer>
+</div><script>
+document.getElementById('order').addEventListener('submit',function(e){e.preventDefault();if(!document.querySelector('input[name="treat"]:checked')){alert('Please select at least one treat.');return;}let n=document.getElementById('notice');n.style.display='block';n.textContent='Thank you! Your order request preview is complete. This demo does not send your information. Please use the connected Wix form to submit a real order.';n.scrollIntoView({behavior:'smooth',block:'center'});});
+</script></body></html>
