@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweets by Kenni</title>
+
+<style>
+:root {
+  --pink: #df438d;
+  --lightpink: #fff0f7;
+  --gold: #c9a34e;
+  --black: #191319;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #100d10;
+  font-family: Arial, sans-serif;
+  color: var(--black);
+}
+
+.wrap {
+  max-width: 850px;
+  margin: auto;
+  padding: 28px 16px 48px;
+}
+
+header {
+  text-align: center;
+  color: #f5d88e;
+  padding: 12px 0 25px;
+}
+
+.logo {
+  font: italic clamp(38px, 7vw, 64px) Georgia, serif;
+}
+
+.sub {
+  color: white;
+  letter-spacing: 5px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.card {
+  background: linear-gradient(145deg, #fffafd, #ffeaf3);
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  padding: 30px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.intro h1 {
+  font: 30px Georgia, serif;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full { grid-column: 1 / -1; }
+
+label, .legend { font-weight: bold; }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 13px;
+  border: 1.5px solid #e78ab6;
+  border-radius: 11px;
+  background: white;
+}
+
+textarea {
+  min-height: 85px;
+}
+
+.choices {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #e78ab6;
+  background: white;
+  border-radius: 11px;
+  flex: 1;
+  min-width: 165px;
+}
+
+.choice input, .ack input {
+  width: auto;
+  accent-color: var(--pink);
+}
+
+.checkgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.policy {
+  margin: 22px 0;
+  padding: 14px;
+  background: white;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ack {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+
+button {
+  display: block;
+  margin: 23px auto 0;
+  padding: 15px 38px;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  background: linear-gradient(90deg, #cf2878, #ed69a8);
+  color: white;
+  font: bold 18px Georgia, serif;
+  cursor: pointer;
+}
+
+#notice {
+  display: none;
+  margin-top: 18px;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #d2c5cd;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media(max-width:600px) {
+  .grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .checkgrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">Sweets by Kenni</div>
+  <div class="sub">ORDER REQUEST FORM</div>
+</header>
+
+<main class="card">
+
+<div class="intro">
+  <h1>Let's make your day sweeter</h1>
+  <p>Fill out the form below to request your treats.</p>
+</div>
+
+<form id="order">
+
+<div class="grid">
+
+<div class="field">
+<label>First name *</label>
+<input type="text" required>
+</div>
+
+<div class="field">
+<label>Last name *</label>
+<input type="text" required>
+</div>
+
+<div class="field">
+<label>Email *</label>
+<input type="email" required>
+</div>
+
+<div class="field">
+<label>Phone number *</label>
+<input type="tel" required>
+</div>
+
+<div class="field full">
+<span class="legend">What type of order are you placing? *</span>
+<div class="choices">
+<label class="choice"><input type="radio" name="type" required> School order</label>
+<label class="choice"><input type="radio" name="type"> Outside-school order</label>
+</div>
+</div>
+
+<div class="field full">
+<span class="legend">Select your treats *</span>
+<div class="checkgrid">
+<label class="choice"><input type="checkbox" name="treat"> Cookie Monster</label>
+<label class="choice"><input type="checkbox" name="treat"> Chocolate</label>
+<label class="choice"><input type="checkbox" name="treat"> Red Velvet</label>
+<label class="choice"><input type="checkbox" name="treat"> S'mores</label>
+<label class="choice"><input type="checkbox" name="treat"> Strawberry</label>
+<label class="choice"><input type="checkbox" name="treat"> Brownie</label>
+</div>
+</div>
+
+<div class="field">
+<label>Quantity *</label>
+<input type="number" min="1" required>
+</div>
+
+<div class="field">
+<label>Requested pickup date *</label>
+<input type="date" required>
+</div>
+
+<div class="field">
+<label>Preferred pickup time *</label>
+<input type="time" required>
+</div>
+
+<div class="field">
+<label>Payment status</label>
+<select>
+<option>Select one</option>
+<option>Paid</option>
+<option>Pay at pickup</option>
+</select>
+</div>
+
+<div class="field full">
+<label>Allergy information</label>
+<textarea placeholder="List any allergies"></textarea>
+</div>
+
+<div class="field full">
+<label>Additional notes</label>
+<textarea placeholder="Any other details?"></textarea>
+</div>
+
+</div>
+
+<div class="policy">
+<strong>Order timing:</strong>
+School orders must be requested at least 3 days in advance.
+Outside-school orders must be requested at least 1 week in advance.
+Submitting this form does not automatically confirm your order.
+</div>
+
+<label class="ack">
+<input type="checkbox" required>
+<span>I understand this is an order request and my order is not confirmed until Sweets by Kenni contacts me.</span>
+</label>
+
+<button type="submit">Submit Order Request</button>
+
+<div id="notice"></div>
+
+</form>
+</main>
+
+<footer>
+Thank you for supporting Sweets by Kenni 🩷
+</footer>
+
+</div>
+
+<script>
+document.getElementById("order").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!document.querySelector('input[name="treat"]:checked')) {
+    alert("Please select at least one treat.");
+    return;
+  }
+
+  const notice = document.getElementById("notice");
+  notice.style.display = "block";
+  notice.textContent =
+    "Thank you! This is a demo. Your order has NOT been sent.";
+});
+</script>
+
+</body>
+</html>
